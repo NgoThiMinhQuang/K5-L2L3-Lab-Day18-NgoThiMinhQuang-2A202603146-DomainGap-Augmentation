@@ -4,7 +4,7 @@ Số liệu và nhận xét dựa trên sáu lượt chạy Colab, nhãn đã r�
 
 Mã số: 2A202603146
 Level: L2
-Link fork GitHub: https://github.com/NgoThiMinhQuang/K5-L2L3-Lab-Day18-NgoThiMinhQuang-2A202603146-DomainGap-Augmentation
+Link fork GitHub: https://github.com/NgoThiMinhQuang/K5-L2-DAY18-NgoThiMinhQuang-2A202603146-DomainGapAugmentation
 Nơi train và thiết bị (CPU/GPU): Google Colab, CPU (`device: cpu` trong cả sáu tệp kết quả).
 
 ## 1. Dữ liệu và rà nhãn
@@ -17,6 +17,10 @@ Tập dữ liệu gồm 30 ảnh train thật, 24 ảnh test thật để so c�
 | real_train | 138 | 4 | 4 | 35 |
 
 Đối chiếu XML cho thấy `r011.jpg` đã xóa hai nhãn person ở phía phải, tương ứng người đang đi xe đạp và không thuộc lớp person theo quy tắc lab. Trong `r019.jpg`, box car sát đáy ảnh ôm nắp ca-pô của xe gắn camera đã được xóa. `r030.jpg` cũng xóa box ca-pô. Những ví dụ này cho thấy cần kiểm tra cả loại đối tượng lẫn vị trí box, thay vì giữ mọi dự đoán tự động.
+
+Ở tập train, `r058.jpg` đã xóa hai box nắp ca-pô và một box car nhỏ bị gán trùng; đồng thời thêm ba box person cho người bị sót bên vỉa hè phải. `r068.jpg` thêm một person nhỏ sát cạnh xe dưới bóng cây. Đây là bốn box thêm được ghi trong thống kê train. `r077.jpg` đã xóa box car ở mép phải vì vùng đó là bụi cây/bóng tối. Các thay đổi này minh họa ba dạng lỗi khác nhau: gán thừa nền thành xe, đếm trùng một xe và bỏ sót người bị che hoặc có tương phản thấp.
+
+Một trường hợp khó khác là `r029.jpg`: người sát lề phải chống chân khi vẫn ngồi trên xe đạp, dễ nhầm với người đứng. Cần xét cả tư thế và chiếc xe, không chỉ việc chân chạm đất. Theo quy tắc person chỉ gồm người đi bộ hoặc đứng ngoài tình huống đang đi xe, nhãn person này đã được xóa trong XML cuối. Không đổi lớp thành car vì xe đạp không thuộc hai lớp cần gán.
 
 Trường hợp khó về mặt gán nhãn là `r028.jpg`: xe van ở mép trái vừa bị cắt bởi biên ảnh vừa bị cây che. Hai box car ban đầu `(0,142,27,173)` và `(15,143,27,173)` chồng lên cùng vùng xe, dễ bị hiểu thành hai đối tượng. Cách xử lý trong XML cuối là xóa box rộng bao cả vùng thân cây, giữ box hẹp cho phần van còn nhìn thấy. Lý do là không đếm hai lần cùng một xe và không suy rộng box sang phần bị che. Với các xe đỗ khác trong ảnh, box chồng nhau chưa đủ để kết luận trùng: cần kiểm tra đầu xe, thân xe và các phần nhìn thấy riêng trước khi xóa.
 
