@@ -12,9 +12,9 @@ Hạn nộp theo đề: **12:00 trưa 03/12/2026, giờ Việt Nam**. Nộp link
 - Thống kê test: **101 car, 21 person**; giữ **115**, chỉnh **7**, thêm **0**, xóa **21** box so với gán sẵn.
 - Thống kê train: **131 car, 15 person**; giữ **138**, chỉnh **4**, thêm **4**, xóa **35** box so với gán sẵn.
 - Đã nhập `ket_qua.zip` do bạn chạy trên Colab bằng CPU: đủ hai baseline và bốn thử nghiệm; dự đoán thật/synthetic, ảnh batch/misses và danh sách train đều qua kiểm tra. Cả sáu lượt dùng cùng bộ nhãn và protocol 2.
-- Đã soạn báo cáo nháp từ kết quả thực tế. `python scripts/lab.py check` hiện báo **Đạt kiểm tra**. `thu4` tốt nhất: AP50 thật 57.4, tăng 15.4 điểm so với baseline 42.0; domain gap của synth_only là 65.1 điểm.
-- Trước khi nộp, bạn cần đọc lại báo cáo, xác nhận/bổ sung trải nghiệm rà nhãn và hiểu các nhận xét. Checker chỉ xác minh yêu cầu kỹ thuật, không thay thế việc đọc hiểu và tự viết theo quy định bài.
-- Tên fork hiện tại chưa theo mẫu L2 hoặc L3 trong `SUBMISSION.md`. Bạn cần xác nhận Level và đổi tên trên GitHub theo đúng mẫu, rồi cập nhật URL trong notebook, REPORT và remote local.
+- Đã hoàn thiện nhận xét dựa trên kết quả thực tế và trường hợp xe van bị che ở `r028.jpg`. `python scripts/lab.py check` báo **Đạt kiểm tra**. `thu4` tốt nhất: AP50 thật 57.4, tăng 15.4 điểm so với baseline 42.0; domain gap của synth_only là 65.1 điểm.
+- Trước khi nộp, bạn cần đọc lại và hiểu các nhận xét. Checker chỉ xác minh yêu cầu kỹ thuật, không thay thế việc đọc hiểu theo quy định bài. Trường hợp khó được mô tả từ ảnh và XML, không gán cho người học một trải nghiệm cá nhân chưa được kể lại.
+- Bạn đã xác nhận học **L2**. Tên fork hiện tại chưa theo mẫu trong `SUBMISSION.md`; tên theo mẫu là `K5-L2-DAY18-NgoThiMinhQuang-2A202603146-DomainGapAugmentation`. Chưa đổi tên repo trên GitHub. Khi đổi, cần cập nhật URL trong notebook, REPORT và remote local.
 
 ## 1. Bạn tự rà nhãn — cần làm trước khi train
 

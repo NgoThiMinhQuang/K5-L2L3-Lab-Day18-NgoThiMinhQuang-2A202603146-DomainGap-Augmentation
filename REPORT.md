@@ -1,8 +1,9 @@
 # Báo cáo Day 18
 
-Số liệu lấy từ sáu lượt chạy Colab và được đối chiếu bằng công cụ của lab. Bản nháp cần người học đọc lại các nhận xét và bổ sung trải nghiệm rà nhãn trước khi nộp.
+Số liệu và nhận xét dựa trên sáu lượt chạy Colab, nhãn đã rà và ảnh kết quả; các đầu ra được đối chiếu bằng công cụ của lab.
 
 Mã số: 2A202603146
+Level: L2
 Link fork GitHub: https://github.com/NgoThiMinhQuang/K5-L2L3-Lab-Day18-NgoThiMinhQuang-2A202603146-DomainGap-Augmentation
 Nơi train và thiết bị (CPU/GPU): Google Colab, CPU (`device: cpu` trong cả sáu tệp kết quả).
 
@@ -15,7 +16,9 @@ Tập dữ liệu gồm 30 ảnh train thật, 24 ảnh test thật để so c�
 | test_real | 115 | 7 | 0 | 21 |
 | real_train | 138 | 4 | 4 | 35 |
 
-Đối chiếu XML cho thấy `r011.jpg` đã xóa hai nhãn person ở phía phải, tương ứng người đang đi xe đạp và không thuộc lớp person theo quy tắc lab. Trong `r019.jpg`, box car sát đáy ảnh ôm nắp ca-pô của xe gắn camera đã được xóa. `r030.jpg` cũng xóa box ca-pô. Một trường hợp cần cân nhắc là `r028.jpg`: xe van ở mép trái vừa bị cắt ảnh vừa bị cây che, nên phải phân biệt hai box trùng một xe với hai xe thật khác nhau và chỉ ôm phần nhìn thấy. XML cuối đã bỏ box rộng ở mép trái, giữ box còn lại của van. Đây là mô tả từ đối chiếu ảnh và XML; trải nghiệm khó quyết định của người học cần được xác nhận trước khi nộp.
+Đối chiếu XML cho thấy `r011.jpg` đã xóa hai nhãn person ở phía phải, tương ứng người đang đi xe đạp và không thuộc lớp person theo quy tắc lab. Trong `r019.jpg`, box car sát đáy ảnh ôm nắp ca-pô của xe gắn camera đã được xóa. `r030.jpg` cũng xóa box ca-pô. Những ví dụ này cho thấy cần kiểm tra cả loại đối tượng lẫn vị trí box, thay vì giữ mọi dự đoán tự động.
+
+Trường hợp khó về mặt gán nhãn là `r028.jpg`: xe van ở mép trái vừa bị cắt bởi biên ảnh vừa bị cây che. Hai box car ban đầu `(0,142,27,173)` và `(15,143,27,173)` chồng lên cùng vùng xe, dễ bị hiểu thành hai đối tượng. Cách xử lý trong XML cuối là xóa box rộng bao cả vùng thân cây, giữ box hẹp cho phần van còn nhìn thấy. Lý do là không đếm hai lần cùng một xe và không suy rộng box sang phần bị che. Với các xe đỗ khác trong ảnh, box chồng nhau chưa đủ để kết luận trùng: cần kiểm tra đầu xe, thân xe và các phần nhìn thấy riêng trước khi xóa.
 
 Ảnh test thật chỉ dùng đánh giá và so cấu hình. Danh sách train của các lượt dùng ảnh thật từ `datasets/real_train/` và ảnh synthetic từ `data/images/synth/`, không dùng `test_real` để train. Không sửa nhãn simulator, hai baseline hoặc `scripts/lab.py`; `scripts/augment.py` trong ZIP giống bản repo.
 
@@ -43,7 +46,9 @@ Các lượt đều dùng seed 0, iterations 400, imgsz 480, freeze 10 và cùng
 | thu3 | Chỉ thêm lật ngang fliplr=0.5 so với thu2. | 51.7 | +1.7 so với thu2 | Cải thiện nhỏ; tiếp tục kiểm tra thêm mosaic trên cùng tỷ lệ. |
 | thu4 | Giữ fliplr=0.5 và chỉ thêm mosaic=0.5 so với thu3. | 57.4 | +5.7 so với thu3 | Cao nhất trong sáu lượt; chọn cấu hình này để kết luận trên tập so cấu hình. |
 
-Các cột định hướng diễn giải chuỗi cấu hình và số liệu đã có; không phải nhật ký có dấu thời gian chứng minh quyết định đã được ghi giữa từng lượt. Giảm synthetic có lợi ở lần chạy này, nhưng chưa chứng minh mọi tập con 100 ảnh đều tốt hơn mọi tập 200 ảnh. Cùng seed giúp chọn mẫu nhất quán, song khi đổi số ảnh, số epoch và thứ tự batch cũng có thể thay đổi trong cơ chế quy đổi iterations của lab.
+Chuỗi thử nghiệm cho thấy chỉ thêm nhiều synthetic chưa đem lại kết quả tốt nhất: `thu1` cải thiện chủ yếu ở car, còn person chỉ tăng từ 21.8 lên 23.3 AP50. Khi giảm xuống 100 synthetic ở `thu2`, AP50 person đạt 33.9, trong khi car giảm nhẹ từ 67.6 xuống 66.1. Vì vậy lợi ích chung của thu2 đến chủ yếu từ person. Tuy nhiên, kết quả này chưa chứng minh mọi tập con 100 ảnh đều tốt hơn mọi tập 200 ảnh. Cùng seed giúp chọn mẫu nhất quán, song khi đổi số ảnh, số epoch và thứ tự batch cũng có thể thay đổi trong cơ chế quy đổi iterations của lab.
+
+Lật ngang ở `thu3` tăng AP50 chung thêm 1.7 điểm nhưng precision giảm từ 79.1 xuống 71.3, nên cải thiện có kèm đánh đổi về dự đoán thừa ở ngưỡng 0.25. Thêm mosaic ở `thu4` tăng AP50 person từ 37.0 lên 46.7 và AP50 car từ 66.4 lên 68.0. Recall chung giữ 59.0%, còn precision tăng lên 75.0%. Do AP50 đánh giá trên đường precision–recall qua nhiều ngưỡng tin cậy, AP50 vẫn có thể tăng khi recall ở một ngưỡng cố định không đổi. Kết quả ủng hộ chọn thu4, nhưng chưa đủ để kết luận mosaic luôn tốt hơn trong mọi điều kiện.
 
 Ảnh [thu1_batch.jpg](results/thu1_batch.jpg) và [thu2_batch.jpg](results/thu2_batch.jpg) còn nhận ra người và ô tô; box bao các vật thể tương ứng trong các ô được hiển thị. Trong [thu3_batch.jpg](results/thu3_batch.jpg), ảnh `r059.jpg` và `r046.jpg` bị lật ngang so với batch thu2, các box đi theo vật thể và không thấy lệch rõ trong những ví dụ này. Trong [thu4_batch.jpg](results/thu4_batch.jpg), một số ô có ranh giới ghép các cảnh khác nhau, có vật thể bị cắt tại ranh giới; cần chú ý các vật nhỏ và box ở mép ghép. Batch chỉ là một mẫu minh họa, không bảo đảm mọi ảnh sau biến đổi đều đúng. Xe buýt trong ảnh synthetic không có box car, phù hợp quy tắc loại xe buýt. Mosaic có thể bị tắt ở các epoch cuối theo lịch của lab; xác suất cấu hình không đồng nghĩa mọi batch đều được ghép.
 
