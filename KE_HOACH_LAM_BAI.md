@@ -11,7 +11,9 @@ Hạn nộp theo đề: **12:00 trưa 03/12/2026, giờ Việt Nam**. Nộp link
 - Đã nhận hai XML bạn tự rà từ Downloads và chép vào `results/test_labels.xml`, `results/train_labels.xml`. Lệnh `labels` chạy thành công, xuất đủ `datasets/test_real/`, `datasets/real_train/` và hai ảnh soát nhãn. Đây là kiểm tra tính hợp lệ kỹ thuật, không bảo đảm mọi box đã chính xác bằng mắt.
 - Thống kê test: **101 car, 21 person**; giữ **115**, chỉnh **7**, thêm **0**, xóa **21** box so với gán sẵn.
 - Thống kê train: **131 car, 15 person**; giữ **138**, chỉnh **4**, thêm **4**, xóa **35** box so với gán sẵn.
-- `check` sau khi xuất nhãn báo **7 việc còn thiếu**: kết quả hai baseline, ít nhất bốn thử nghiệm (hiện chưa có lượt nào), và nội dung bốn mục báo cáo. Chưa sẵn sàng nộp.
+- Đã nhập `ket_qua.zip` do bạn chạy trên Colab bằng CPU: đủ hai baseline và bốn thử nghiệm; dự đoán thật/synthetic, ảnh batch/misses và danh sách train đều qua kiểm tra. Cả sáu lượt dùng cùng bộ nhãn và protocol 2.
+- Đã soạn báo cáo nháp từ kết quả thực tế. `python scripts/lab.py check` hiện báo **Đạt kiểm tra**. `thu4` tốt nhất: AP50 thật 57.4, tăng 15.4 điểm so với baseline 42.0; domain gap của synth_only là 65.1 điểm.
+- Trước khi nộp, bạn cần đọc lại báo cáo, xác nhận/bổ sung trải nghiệm rà nhãn và hiểu các nhận xét. Checker chỉ xác minh yêu cầu kỹ thuật, không thay thế việc đọc hiểu và tự viết theo quy định bài.
 - Tên fork hiện tại chưa theo mẫu L2 hoặc L3 trong `SUBMISSION.md`. Bạn cần xác nhận Level và đổi tên trên GitHub theo đúng mẫu, rồi cập nhật URL trong notebook, REPORT và remote local.
 
 ## 1. Bạn tự rà nhãn — cần làm trước khi train
