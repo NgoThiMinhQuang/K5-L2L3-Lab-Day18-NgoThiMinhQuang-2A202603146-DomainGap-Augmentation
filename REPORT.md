@@ -4,7 +4,7 @@ Số liệu và nhận xét dựa trên sáu lượt chạy Colab, nhãn đã r�
 
 Mã số: 2A202603146
 Level: L2
-Link fork GitHub: https://github.com/NgoThiMinhQuang/K5-L2-DAY18-NgoThiMinhQuang-2A202603146-DomainGapAugmentation
+Link fork GitHub: https://github.com/NgoThiMinhQuang/K5-L2L3-Lab-Day18-NgoThiMinhQuang-2A202603146-DomainGap-Augmentation
 Nơi train và thiết bị (CPU/GPU): Google Colab, CPU (`device: cpu` trong cả sáu tệp kết quả).
 
 ## 1. Dữ liệu và rà nhãn

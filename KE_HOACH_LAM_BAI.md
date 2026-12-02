@@ -14,7 +14,7 @@ Hạn nộp theo đề: **12:00 trưa 03/12/2026, giờ Việt Nam**. Nộp link
 - Đã nhập `ket_qua.zip` do bạn chạy trên Colab bằng CPU: đủ hai baseline và bốn thử nghiệm; dự đoán thật/synthetic, ảnh batch/misses và danh sách train đều qua kiểm tra. Cả sáu lượt dùng cùng bộ nhãn và protocol 2.
 - Đã hoàn thiện nhận xét dựa trên kết quả thực tế và trường hợp xe van bị che ở `r028.jpg`. `python scripts/lab.py check` báo **Đạt kiểm tra**. `thu4` tốt nhất: AP50 thật 57.4, tăng 15.4 điểm so với baseline 42.0; domain gap của synth_only là 65.1 điểm.
 - Trước khi nộp, bạn cần đọc lại và hiểu các nhận xét. Checker chỉ xác minh yêu cầu kỹ thuật, không thay thế việc đọc hiểu theo quy định bài. Trường hợp khó được mô tả từ ảnh và XML, không gán cho người học một trải nghiệm cá nhân chưa được kể lại.
-- Bạn đã xác nhận học **L2**. Đã đổi tên fork đúng mẫu `K5-L2-DAY18-NgoThiMinhQuang-2A202603146-DomainGapAugmentation` và cập nhật URL trong notebook, REPORT và Git remote. Link nộp: https://github.com/NgoThiMinhQuang/K5-L2-DAY18-NgoThiMinhQuang-2A202603146-DomainGapAugmentation . Bạn tự nộp link này vào mục Day 18 trên LMS.
+- Bạn đã xác nhận học **L2** và yêu cầu giữ tên fork ban đầu `K5-L2L3-Lab-Day18-NgoThiMinhQuang-2A202603146-DomainGap-Augmentation`. Đã khôi phục tên này trên GitHub và cập nhật URL notebook, REPORT, Git remote. Link nộp: https://github.com/NgoThiMinhQuang/K5-L2L3-Lab-Day18-NgoThiMinhQuang-2A202603146-DomainGap-Augmentation . Bạn tự nộp link này vào mục Day 18 trên LMS.
 
 ## 1. Bạn tự rà nhãn — cần làm trước khi train
 
